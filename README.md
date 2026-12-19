@@ -148,6 +148,12 @@ Code0 and its Copilot CLI workflow were used to explore and review the project d
 
 The Code0 VS Code panel displayed an authorization issue during setup. The CLI-based review workflow was used where available. Code changes were reviewed and tested independently.
 
+## Screenshots / Demo
+
+The application can be run locally by following the installation instructions above.
+
+Screenshots of the application interface will be added here.
+
 ## Future Improvements
 
 - Add user authentication.
