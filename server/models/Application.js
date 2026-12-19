@@ -10,9 +10,10 @@ const applicationSchema = new mongoose.Schema({
     required: true
   },
   status: {
-    type: String,
-    default: 'Applied'
-  },
+  type: String,
+  enum: ['Applied', 'Assessment', 'Interview', 'Selected', 'Rejected'],
+  default: 'Applied'
+},
   date: {
     type: String,
     required: true

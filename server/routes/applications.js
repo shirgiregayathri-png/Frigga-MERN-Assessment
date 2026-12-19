@@ -26,10 +26,15 @@ router.post('/', async (req, res) => {
 // Delete an application
 router.delete('/:id', async (req, res) => {
   try {
-    await Application.findByIdAndDelete(req.params.id)
-    res.json({ message: 'Application deleted successfully' })
+    const deletedApplication = await Application.findByIdAndDelete(req.params.id)
+
+if (!deletedApplication) {
+  return res.status(404).json({ message: 'Application not found' })
+}
+
+res.json({ message: 'Application deleted successfully' })
   } catch (error) {
-    res.status(500).json({ message: error.message })
+    res.status(400).json({ message: 'Invalid application ID' })
   }
 })
 
@@ -39,7 +44,7 @@ router.patch('/:id', async (req, res) => {
     const updatedApplication = await Application.findByIdAndUpdate(
       req.params.id,
       { status: req.body.status },
-      { new: true }
+      { new: true, runValidators: true }
     )
     res.json(updatedApplication)
   } catch (error) {

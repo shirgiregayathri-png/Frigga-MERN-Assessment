@@ -10,11 +10,22 @@ function App() {
   const [statusFilter, setStatusFilter] = useState('All')
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/applications')
-      .then((response) => response.json())
-      .then((data) => setApplications(data))
-      .catch((error) => console.log('Error:', error))
-  }, [])
+  fetch('http://localhost:5000/api/applications')
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error('Failed to fetch applications')
+      }
+      return response.json()
+    })
+    .then((data) => {
+      if (Array.isArray(data)) {
+        setApplications(data)
+      } else {
+        throw new Error('Invalid server response')
+      }
+    })
+    .catch((error) => console.log('Error:', error))
+}, [])
  const addApplication = async (e) => {
   e.preventDefault()
 
@@ -36,7 +47,11 @@ function App() {
       body: JSON.stringify(newApplication)
     })
 
-    const savedApplication = await response.json()
+    if (!response.ok) {
+  throw new Error('Failed to add application')
+}
+
+const savedApplication = await response.json()
 
     setApplications([...applications, savedApplication])
     setCompany('')
@@ -49,9 +64,13 @@ function App() {
 
   const deleteApplication = async (id) => {
   try {
-    await fetch(`http://localhost:5000/api/applications/${id}`, {
-      method: 'DELETE'
-    })
+   const response = await fetch(`http://localhost:5000/api/applications/${id}`, {
+  method: 'DELETE'
+})
+
+if (!response.ok) {
+  throw new Error('Failed to delete application')
+}
 
     setApplications(
       applications.filter((app) => app._id !== id)
@@ -69,8 +88,11 @@ function App() {
       },
       body: JSON.stringify({ status: newStatus })
     })
+if (!response.ok) {
+  throw new Error('Failed to update application status')
+}
 
-    const updatedApplication = await response.json()
+const updatedApplication = await response.json()
 
     setApplications(
       applications.map((app) =>
