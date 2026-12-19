@@ -150,9 +150,9 @@ The Code0 VS Code panel displayed an authorization issue during setup. The CLI-b
 
 ## Screenshots / Demo
 
-The application can be run locally by following the installation instructions above.
+### Internship Tracker Dashboard
 
-Screenshots of the application interface will be added here.
+![Internship Tracker Dashboard](internship-tracker.png)
 
 ## Future Improvements
 
